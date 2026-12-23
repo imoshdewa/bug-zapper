@@ -10,7 +10,7 @@
   const KINDS = [{ src: 'mosquito', size: 1, seconds: 4.4 }, { src: 'mosquito', size: 1, seconds: 4.4 }, { src: 'fruit_fly', size: 0.56, seconds: 3.7 }];
   const SWAT_SPEED = 500; // Pixels a second. Slower movement only carries the racket.
   let W = 0, H = 0, small = false, bugs = [], fallen = [], sparks = [], bolts = [], zapped = 0, spawnIn = 0.2, shown = true, last = 0, frame = 0;
-  let racket = null, demo = true;
+  let racket = null, demo = true, ready = false;
   const pointer = { x: 0, y: 0, on: false, tap: false };
   const pictures = {};
 
@@ -129,6 +129,7 @@
     frame = requestAnimationFrame(tick);
   }
   function run() {
+    if (!ready) return; // The pictures are still loading.
     cancelAnimationFrame(frame); frame = 0;
     hint.hidden = still.matches; hero.classList.toggle('live', !still.matches && matchMedia('(hover: hover) and (pointer: fine)').matches);
     if (still.matches) { fallen = []; sparks = []; bolts = []; drawStill(); }
@@ -151,6 +152,6 @@
 
   Promise.all(['racket', 'mosquito', 'fruit_fly'].map(load)).then(() => {
     for (const name of ['mosquito', 'fruit_fly']) pictures[name].burnt = burnt(pictures[name]);
-    resize(); run();
+    ready = true; resize(); run();
   }).catch(() => {}); // Without the pictures the page still works, only without the swatting.
 })();
