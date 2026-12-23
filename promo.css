@@ -1,0 +1,103 @@
+/* The start page. Typefaces and colours come from the game itself. privacy.html and terms.html use style.css. */
+@font-face { font-family: "Zapper Serif"; src: url(fonts/zapper-serif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Zapper Sans"; src: url(fonts/zapper-sans.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --night: #0b1219; --moss: #0f2024; --text: #d5e0e4; --soft: #9fb3ba; --amber: #f4b45c; --cream: #ffeecb;
+  --edge: clamp(20px, 6vw, 104px); --gap: clamp(80px, 11vw, 160px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--night); color: var(--text); font: 20px/1.5 "Zapper Serif", Georgia, serif; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; padding: 0; }
+h2, h3, .lead { color: var(--cream); font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.05; letter-spacing: -0.01em; }
+h3 { font-size: 27px; line-height: 1.2; }
+p { max-width: 56ch; text-wrap: pretty; }
+a { color: var(--amber); text-underline-offset: 4px; }
+a:focus-visible, .doors:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+.soon { color: var(--amber); font: 700 21px/1.3 "Zapper Sans", system-ui, sans-serif; }
+.get { display: inline-block; padding: 14px 26px; border-radius: 12px; background: #b9702a; color: var(--cream); font: 700 21px/1.2 "Zapper Sans", system-ui, sans-serif; text-decoration: none; }
+
+/* The playable scene */
+.hero { position: relative; min-height: min(100svh, 1000px); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hero .scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 15%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(11 18 25 / .72), rgb(11 18 25 / 0) 56%); }
+.hero canvas { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.hero.live { cursor: none; }
+.intro { position: relative; z-index: 2; width: min(520px, 100%); padding: clamp(56px, 13vh, 150px) 0 120px; margin-left: var(--edge); }
+.intro h1 img { width: clamp(230px, 27vw, 380px); margin-left: -14px; }
+.intro .lead { margin: 14px 0 10px; font-size: clamp(27px, 2.7vw, 36px); line-height: 1.15; }
+.intro .soon { margin-top: 26px; }
+.try { position: absolute; z-index: 4; right: var(--edge); bottom: 34px; color: var(--cream); font: 700 19px/1.2 "Zapper Sans", system-ui, sans-serif; text-shadow: 0 1px 8px #000; pointer-events: none; }
+
+/* The house, seen room by room */
+.rooms { padding-top: var(--gap); }
+.rooms .text { padding: 0 var(--edge); }
+.rooms .text p { margin-top: 18px; }
+.doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 44px; }
+.doors img { width: 100%; }
+.doors figcaption { padding: 16px 18px 0; color: var(--soft); line-height: 1.35; }
+.doors figure:first-child figcaption { padding-left: var(--edge); }
+.doors b { display: block; color: var(--cream); font-size: 27px; font-weight: 400; line-height: 1.25; }
+
+/* The bugs, at the sizes they have next to each other in the game */
+.bugs { padding: var(--gap) var(--edge) 0; }
+.bugs ul { display: grid; grid-template-columns: 3.6fr 3.6fr 3.8fr 5.5fr; gap: 0 clamp(20px, 3vw, 52px); margin-top: 40px; }
+.bugs li { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.bugs li > div { align-self: end; padding-bottom: 22px; }
+.bugs li p { margin-top: 6px; color: var(--soft); max-width: 34ch; }
+.flies > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 0; }
+.flies img:nth-child(1) { transform: translate(6%, 14%) rotate(-9deg); }
+.flies img:nth-child(2) { transform: translate(-2%, -12%) rotate(7deg); }
+.flies img:nth-child(3) { transform: translate(-3%, 8%) rotate(5deg); }
+.flies img:nth-child(4) { transform: translate(1%, -4%) rotate(-6deg); }
+
+/* The forest */
+.wild, .end { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; margin-top: var(--gap); }
+.wild img, .end img { grid-area: 1 / 2; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+.wild .text, .end .text { grid-area: 1 / 1; position: relative; padding-left: var(--edge); }
+.wild p, .end p { margin-top: 18px; max-width: 40ch; }
+
+/* The bag */
+.bag { margin-top: var(--gap); padding: clamp(56px, 7vw, 96px) var(--edge); background: var(--moss); }
+.bag > p { margin-top: 14px; }
+.bag ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px clamp(24px, 4vw, 64px); margin-top: 44px; }
+.bag li { display: flex; gap: 18px; align-items: center; }
+.bag img { width: 92px; flex: none; }
+.bag li p { margin-top: 2px; color: var(--soft); line-height: 1.35; }
+
+.end { margin: calc(var(--gap) / 2) 0; }
+.end .soon { margin-top: 30px; font-size: 27px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding: 26px var(--edge) 40px; border-top: 1px solid #22333c; color: var(--soft); font-size: 18px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+@media (max-width: 960px) {
+  .bugs ul { grid-template-columns: 1fr 1fr; gap: 44px 28px; }
+  .bugs li { display: block; }
+  .bugs li > div { display: grid; align-items: end; min-height: 150px; max-width: 250px; }
+  .bugs li.flies > div { align-content: end; }
+  .bugs li.queen > div { max-width: 330px; }
+  .bag ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  body { font-size: 19px; }
+  .hero { min-height: min(100svh, 860px); }
+  .hero .scene { object-position: 50% 40%; }
+  .hero::before { background: linear-gradient(rgb(11 18 25 / .78), rgb(11 18 25 / .5) 45%, rgb(11 18 25 / 0) 68%); }
+  .intro { width: auto; margin: 0 var(--edge); padding: 30px 0 330px; }
+  .intro h1 img { width: 212px; margin-left: -8px; }
+  .intro .soon { margin-top: 16px; }
+  .try { right: 0; left: 0; bottom: 22px; text-align: center; max-width: none; }
+  .doors { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68vw; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--edge); padding: 0 var(--edge) 8px; }
+  .doors figure { scroll-snap-align: start; }
+  .doors figcaption, .doors figure:first-child figcaption { padding: 14px 10px 0 0; }
+  .wild, .end { display: block; }
+  .wild img, .end img { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
+  .wild .text, .end .text { padding: 0 var(--edge); }
+}
+@media (max-width: 480px) {
+  .bugs ul { grid-template-columns: 1fr; }
+  .bugs li > div { min-height: 0; max-width: 62vw; }
+  .bugs li.queen > div { max-width: 86vw; }
+}

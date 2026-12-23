@@ -3,27 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bug Zapper</title>
-<meta name="description" content="A bug-swatting game for Android. Clear the house before midnight.">
+<title>Bug Zapper: clear the house before midnight</title>
+<meta name="description" content="Bugs fly straight at your face. Swipe an electric racket and swat them before they bite. A game for Android phones and tablets, coming soon to Google Play.">
+<meta name="theme-color" content="#0b1219">
+<link rel="canonical" href="https://imoshdewa.github.io/bug-zapper/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bug Zapper">
+<meta property="og:description" content="Clear the house before midnight. An electric racket game for Android, coming soon to Google Play.">
+<meta property="og:url" content="https://imoshdewa.github.io/bug-zapper/">
+<meta property="og:image" content="https://imoshdewa.github.io/bug-zapper/banner.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="A glowing electric racket and three mosquitoes in front of a house at night">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/zapper-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="promo.css">
+<script src="swat.js" defer></script>
 </head>
 <body>
-<header>
-<img src="icon.png" alt="" width="44" height="44">
-<a class="name" href="./">Bug Zapper</a>
-<nav aria-label="Pages"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-</header>
+<!--
+  WHEN THE GAME IS OUT: replace both <p class="soon">…</p> lines with this one:
+  <p><a class="get" href="https://play.google.com/store/apps/details?id=com.bugzapper.game">Get it on Google Play</a></p>
+-->
 <main>
-<img class="banner" src="banner.jpg" width="1024" height="500" alt="Bug Zapper: a glowing electric racket and three mosquitoes in front of a house at night">
-<h1>Clear the house before midnight</h1>
-<p>Bug Zapper is a game for Android phones and tablets. Swat the swarm with an electric racket, room by room, or see how deep you can walk into the Wilderness.</p>
-<ul>
-<li><a href="privacy.html">Privacy policy</a></li>
-<li><a href="terms.html">Terms of use</a></li>
-<li>Questions and support: <a href="mailto:info@jackoftrade.net">info@jackoftrade.net</a></li>
-</ul>
+
+<section class="hero">
+  <picture>
+    <source media="(max-width: 760px)" srcset="img/house_tall.webp" width="900" height="1600">
+    <img class="scene" src="img/house_wide.webp" width="2400" height="1350" alt="" fetchpriority="high">
+  </picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1><img src="img/title.webp" width="760" height="512" alt="Bug Zapper"></h1>
+    <p class="lead">Clear the house before midnight.</p>
+    <p>Bugs fly straight at your face. Swipe an electric racket and swat them before they bite.</p>
+    <p class="soon">Coming soon to Google Play</p>
+  </div>
+  <p class="try" hidden>Swipe through a bug to zap it</p>
+</section>
+
+<section class="rooms">
+  <div class="text">
+    <h2>Four rooms, one night</h2>
+    <p>Every room takes five waves, and each wave is harder than the one before. Get bitten five times and the swarm takes the room, so you have to win it back. If midnight comes first, you start again in the living room.</p>
+  </div>
+  <div class="doors" tabindex="0" role="group" aria-label="Pictures of the four rooms">
+    <figure>
+      <img src="img/living_room.webp" width="720" height="1280" loading="lazy" alt="The living room: the racket sparks beside a lit floor lamp while a mosquito flies in">
+      <figcaption><b>Living Room</b> Mostly mosquitoes, to get your arm warm.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/kitchen.webp" width="720" height="1280" loading="lazy" alt="The kitchen: bugs close in on the racket from both sides, between two ovens">
+      <figcaption><b>Kitchen</b> Clouds of fruit flies, with cockroaches close behind.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/bedroom.webp" width="720" height="1280" loading="lazy" alt="The bedroom: groups of mosquitoes attack from the left and the right">
+      <figcaption><b>Bedroom</b> Mosquitoes from several sides at once.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/kids_room.webp" width="720" height="1280" loading="lazy" alt="The kids’ room: the racket glows gold and lightning jumps from its edge">
+      <figcaption><b>Kids’ Room</b> Everything together, and two queens at the end.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bugs">
+  <h2>What’s coming at you</h2>
+  <ul>
+    <li class="mosquito">
+      <div><img src="img/mosquito.webp" width="480" height="380" loading="lazy" alt=""></div>
+      <h3>Mosquito</h3>
+      <p>Its bite leaves a swelling that blocks your view.</p>
+    </li>
+    <li class="flies">
+      <div><img src="img/fruit_fly.webp" width="300" height="209" loading="lazy" alt=""><img src="img/fruit_fly.webp" width="300" height="209" loading="lazy" alt=""><img src="img/fruit_fly.webp" width="300" height="209" loading="lazy" alt=""><img src="img/fruit_fly.webp" width="300" height="209" loading="lazy" alt=""></div>
+      <h3>Fruit flies</h3>
+      <p>They come four at a time, and nothing reaches you faster.</p>
+    </li>
+    <li class="roach">
+      <div><img src="img/cockroach.webp" width="560" height="445" loading="lazy" alt=""></div>
+      <h3>Armored cockroach</h3>
+      <p>Your first hit only cracks the armor. Its bite slows your racket.</p>
+    </li>
+    <li class="queen">
+      <div><img src="img/swarm_queen.webp" width="760" height="566" loading="lazy" alt=""></div>
+      <h3>Swarm Queen</h3>
+      <p>She guards the last wave of every room. She takes six hits, and she keeps calling in more fruit flies.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="wild">
+  <img src="img/wilderness.webp" width="1500" height="1408" loading="lazy" alt="The Wilderness: lightning jumps from the racket to a mosquito on a forest path beside the house">
+  <div class="text">
+    <h2>Then there’s the Wilderness</h2>
+    <p>Step off the porch and follow the path into the trees. It has no end, and every level is harder than the last.</p>
+    <p>You get one free walk a day. See how deep you can go.</p>
+  </div>
+</section>
+
+<section class="bag">
+  <h2>When it gets out of hand</h2>
+  <p>Every bug you swat pays coins. Spend them on something for your bag.</p>
+  <ul>
+    <li><img src="img/spray.webp" width="192" height="192" loading="lazy" alt=""><div><h3>Bug spray</h3><p>Clears the screen once. Queens are only hurt.</p></div></li>
+    <li><img src="img/net.webp" width="192" height="192" loading="lazy" alt=""><div><h3>Net</h3><p>Stops the next three bites of a wave.</p></div></li>
+    <li><img src="img/cream.webp" width="192" height="192" loading="lazy" alt=""><div><h3>Bug cream</h3><p>Takes two bites back.</p></div></li>
+  </ul>
+</section>
+
+<section class="end">
+  <img src="img/porch.webp" width="1072" height="800" loading="lazy" alt="The house at night, with the porch light on">
+  <div class="text">
+  <h2>The porch light is on</h2>
+  <p>Bug Zapper is for Android phones and tablets. It’s free to play, with optional purchases. There are no ads, and you don’t need an account.</p>
+  <p>Made for players aged 13 and up. The game has flashing light effects.</p>
+  <p class="soon">Coming soon to Google Play</p>
+  </div>
+</section>
+
 </main>
-<footer>Bug Zapper for Android (com.bugzapper.game), by JackofTrades</footer>
+<footer>
+  <p>Bug Zapper by JackofTrades</p>
+  <nav aria-label="More"><a href="mailto:info@jackoftrade.net">Email us</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav>
+</footer>
 </body>
 </html>
