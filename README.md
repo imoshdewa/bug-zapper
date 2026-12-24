@@ -9,6 +9,7 @@ The public pages of the Android game Bug Zapper by JackofTrades:
 The start page is `index.html`, `promo.css` and `swat.js`. A note at the top of `index.html` shows the Google Play link to
 switch on when the game is out.
 
-The two typefaces are smaller, renamed copies of Linux Libertine and Carlito. Their licences are in `fonts`.
+The title lettering, Zapper Woodcut, was drawn for the game. The text typeface is a smaller, renamed copy of Carlito. Its
+licence is in `fonts`.
 
 Questions about the game: info@jackoftrade.net

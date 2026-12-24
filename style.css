@@ -1,18 +1,19 @@
-/* Colours from the game's menus. */
+/* Colours and title lettering from the game's menus. */
+@font-face { font-family: "Zapper Woodcut"; src: url(fonts/zapper-woodcut.woff) format("woff"); font-display: swap; }
 :root { --night: #0b1219; --panel: #131d28; --line: #2a3a4b; --text: #dbe4ec; --soft: #a3b4c4; --amber: #f4b45c; --cream: #ffeecb; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.65 system-ui, "Segoe UI", Roboto, sans-serif; }
 header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 header img { width: 44px; height: 44px; border-radius: 10px; display: block; }
-header .name { font: 700 22px/1.2 Georgia, "Times New Roman", serif; color: var(--cream); text-decoration: none; margin-right: auto; }
+header .name { font: 400 27px/1.2 "Zapper Woodcut", system-ui, sans-serif; color: var(--cream); text-decoration: none; margin-right: auto; }
 nav { display: flex; gap: 18px; }
 a { color: var(--amber); text-underline-offset: 3px; }
 a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
 nav a[aria-current] { color: var(--cream); text-decoration: none; }
-h1, h2 { font-family: Georgia, "Times New Roman", serif; color: var(--cream); line-height: 1.25; text-wrap: balance; }
-h1 { font-size: 34px; margin: 36px 0 4px; }
-h2 { font-size: 22px; margin: 36px 0 8px; }
+h1, h2 { font-family: "Zapper Woodcut", system-ui, sans-serif; font-weight: 400; color: var(--cream); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 42px; margin: 36px 0 4px; }
+h2 { font-size: 27px; margin: 36px 0 8px; }
 .date { color: var(--soft); margin: 0 0 24px; }
 .short h2 { margin-top: 14px; }
 .short { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; }
